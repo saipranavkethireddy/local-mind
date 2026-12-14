@@ -62,3 +62,11 @@ def test_reupload_replaces_vectors():
 def test_summarize_style_query_still_returns_something():
     r = make(none_embed)
     assert run(r.search_hybrid("summarize", k=3))
+def test_dense_search_finds_meaning_match():
+    r = make(fake_embed)
+    top = run(r.search_dense("which university did he attend", k=1))
+    assert "IIT Delhi" in top[0].text
+
+def test_dense_search_empty_without_embeddings():
+    r = make(none_embed)
+    assert run(r.search_dense("anything")) == []

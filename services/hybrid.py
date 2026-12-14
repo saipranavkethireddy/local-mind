@@ -83,21 +83,25 @@ class HybridRetriever(Retriever):
             self._dense = (keys, np.stack([self.vecs[k] for k in keys]))
         return self._dense
 
+    async def search_dense(self, query: str, k: int = POOL) -> list[Chunk]:
+        """Embedding-only search (cosine similarity). Empty if embeddings are unavailable."""
+        if not self.vecs:
+            return []
+        qv = await self.embedder([query], "search_query: ")
+        if qv is None:
+            return []
+        keys, matrix = self._dense_index()
+        order = np.argsort(-(matrix @ qv[0]))[:k]
+        by_key = {(c.doc, c.index): c for c in self.chunks}
+        return [by_key[keys[i]] for i in order if keys[i] in by_key]
+
     async def search_hybrid(self, query: str, k: int = 5) -> list[Chunk]:
         if not self.chunks:
             return []
         by_key = {(c.doc, c.index): c for c in self.chunks}
 
         lexical = [(c.doc, c.index) for c in self.search(query, k=POOL, fallback=False)]
-
-        dense: list[tuple] = []
-        if self.vecs:
-            qv = await self.embedder([query], "search_query: ")
-            if qv is not None:
-                keys, matrix = self._dense_index()
-                sims = matrix @ qv[0]
-                order = np.argsort(-sims)[:POOL]
-                dense = [keys[i] for i in order]
+        dense = [(c.doc, c.index) for c in await self.search_dense(query, k=POOL)]
 
         if not lexical and not dense:
             return self.search(query, k=k, fallback=True)   # e.g. "summarize this"
