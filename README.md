@@ -94,6 +94,44 @@ interface is a single HTML file with no CDN, fonts or framework downloads.
 
 ---
 
+## 📊 Evaluation
+
+Retrieval is measured on three test documents with different question styles (133 answerable
+questions in total). Only the top 4 chunks reach the model, so **Recall@4** is the key metric.
+All three documents were written for this project, and every question's answer phrase is
+checked against the parsed text.
+
+| Corpus                                                          | Method          | Recall@1 | Recall@4 | MRR      |
+| --------------------------------------------------------------- | --------------- | -------- | -------- | -------- |
+| **Technical handbook**: exact terms, fault codes (44 Qs)        | BM25 only       | 77%      | 95%      | 0.86     |
+|                                                                 | Embeddings only | 59%      | 91%      | 0.72     |
+|                                                                 | Hybrid (RRF)    | 75%      | 93%      | 0.83     |
+| **Municipal guide**: questions deliberately paraphrased (40 Qs) | BM25 only       | 35%      | 57%      | 0.45     |
+|                                                                 | Embeddings only | 40%      | 72%      | 0.56     |
+|                                                                 | Hybrid (RRF)    | **42%**  | **78%**  | **0.60** |
+| **Semiconductor lecture notes**: conceptual (49 Qs)             | BM25 only       | 80%      | 96%      | 0.87     |
+|                                                                 | Embeddings only | 61%      | 98%      | 0.78     |
+|                                                                 | Hybrid (RRF)    | **84%**  | **100%** | **0.90** |
+
+**Takeaway:** BM25 wins when questions reuse the document's exact terms; embeddings win when
+users phrase things differently. Fusing the two gave the best Recall@4 on two of three corpora
+and stayed within 2 points of the best on the third, so hybrid is the default.
+
+Reproduce every number:
+
+    python evals/run.py --corpus evals/voltaris      --questions evals/voltaris_questions.jsonl
+    python evals/run.py --corpus evals/riverbend     --questions evals/riverbend_questions.jsonl
+    python evals/run.py --corpus evals/semiconductor --questions evals/semiconductor_questions.jsonl
+
+The municipal guide's questions were written in different words from the document on purpose,
+to stress-test paraphrase handling.
+
+To evaluate on your own documents, see [`evals/run.py`](evals/run.py): put files in a folder,
+draft questions with `python evals/make_questions.py`, review them, then run the harness.
+Add `--generate` to also score answer accuracy, refusals and end-to-end latency.
+
+---
+
 ## 🛡️ What gets redacted (and what doesn't)
 
 Replaced with `[REDACTED_...]` tags: email addresses, Indian mobile numbers, Luhn-valid card
@@ -151,19 +189,6 @@ change `MODEL` at the top of the script in `static/index.html`.
 
 ---
 
-### 📊 Measured Performance (Apple Silicon M4)
-
-Tested locally running Llama 3 via Ollama:
-
-| Metric                  | Value                      | Description                              |
-| :---------------------- | :------------------------- | :--------------------------------------- |
-| **Machine**             | Apple Silicon ARM (Darwin) | Local hardware execution                 |
-| **Model**               | Llama 3 (`llama3:latest`)  | Fully air-gapped local model             |
-| **Time to First Token** | **0.08 s**                 | Ultra-low latency startup for generation |
-| **Generation Speed**    | **19.8 tokens/s**          | High-throughput local token streaming    |
-
----
-
 ## ⚠️ Limitations
 
 - **No OCR.** Scanned or image-only PDFs are rejected with a clear message.
@@ -178,7 +203,7 @@ Tested locally running Llama 3 via Ollama:
 
 ## 🗺️ Roadmap
 
-- Retrieval evaluation: recall@k for BM25 only, embeddings only and hybrid on a labelled question set.
+- Better recall on paraphrased questions: smaller chunks and a local reranker, measured with the eval harness.
 - NER-based redaction (names, addresses) with measured precision and recall.
 - Testing on Windows / Intel and AMD AI PC hardware, including NPU-accelerated runtimes.
 - OCR for scanned documents, and optional on-disk encrypted persistence.
@@ -195,6 +220,10 @@ services/retriever.py Chunking and BM25
 services/hybrid.py    Embeddings, Reciprocal Rank Fusion, hybrid search
 services/llm.py       Ollama client, system prompt, streaming
 static/index.html     Single-file interface (plain HTML, CSS, JS)
+evals/run.py          Retrieval and answer-quality evaluation harness
+evals/make_questions.py  Drafts eval questions from your documents with the local model
+evals/voltaris/, evals/riverbend/, evals/semiconductor/  Test PDFs, with their *_questions.jsonl sets
+tests/                Unit tests (redaction, hybrid retrieval)
 ```
 
 ## 🧪 Tests

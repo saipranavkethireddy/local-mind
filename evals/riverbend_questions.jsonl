@@ -1,0 +1,48 @@
+{"id": "q1", "question": "How often do they pick up my trash?", "answer": "Every two weeks (fortnightly); recyclables in the weeks between", "evidence": ["collected on a fortnightly basis"]}
+{"id": "q2", "question": "Where do kitchen leftovers go?", "answer": "In the green caddy, emptied weekly", "evidence": ["placed in the green caddy"]}
+{"id": "q3", "question": "What's the earliest I can put my bins out on the street?", "answer": "6 pm the evening before collection", "evidence": ["no earlier than 6 pm on the evening preceding collection"]}
+{"id": "q4", "question": "How much to get rid of an old couch and fridge?", "answer": "450 rupees for up to three items, by booking", "evidence": ["a charge of 450 rupees applies per consignment"]}
+{"id": "q5", "question": "How much does a dog licence cost each year?", "answer": "300 rupees", "evidence": ["renewable annually at a cost of 300 rupees"]}
+{"id": "q6", "question": "What's the fine if I don't clean up after my puppy in the park?", "answer": "1,000 rupees", "evidence": ["failure attracts a penalty of 1,000 rupees"]}
+{"id": "q7", "question": "Can I keep chickens in my small backyard?", "answer": "Not if the plot is under 500 square metres", "evidence": ["may not be reared on residential plots smaller than 500 square metres"]}
+{"id": "q8", "question": "How much warning do I get before the tap water is shut off?", "answer": "At least 48 hours", "evidence": ["notified at least 48 hours in advance"]}
+{"id": "q9", "question": "My tap water looks brown, what should I do first?", "answer": "Run the cold tap for three minutes before complaining", "evidence": ["run the cold faucet for three minutes"]}
+{"id": "q10", "question": "Who pays to fix a leaking pipe inside my house?", "answer": "The occupier (you)", "evidence": ["the occupier's responsibility to rectify"]}
+{"id": "q11", "question": "When am I banned from watering the garden with a hose?", "answer": "When reservoir storage drops below 35 percent", "evidence": ["reservoir storage falls below 35 percent"]}
+{"id": "q12", "question": "A streetlight on my road is broken, how long until it's fixed?", "answer": "Within five working days (two near a pedestrian crossing)", "evidence": ["restoration is targeted within five working days"]}
+{"id": "q13", "question": "How quickly do they repair a big pothole?", "answer": "Made safe within 24 hours if deeper than 40 mm", "evidence": ["made safe within 24 hours"]}
+{"id": "q14", "question": "Do I have to pay for a pass to leave my car on my street?", "answer": "The first per household is free; a second costs 1,200 rupees a year", "evidence": ["The first permit per household is issued without charge"]}
+{"id": "q15", "question": "How tall can my fence be before I need approval?", "answer": "1.8 metres (1 metre if it faces a road)", "evidence": ["boundary enclosure exceeding 1.8 metres"]}
+{"id": "q16", "question": "Can I cut down the big tree in my yard?", "answer": "Not without consent if its girth is above 90 cm", "evidence": ["trunk girth above 90 cm"]}
+{"id": "q17", "question": "Can my neighbour do noisy renovation on a Sunday?", "answer": "No, it is prohibited on Sundays", "evidence": ["prohibited on Sundays and gazetted holidays"]}
+{"id": "q18", "question": "Can I split my house tax into parts, and when are they due?", "answer": "Yes, two equal payments due 30 June and 31 December", "evidence": ["two equal instalments, due on 30 June and 31 December"]}
+{"id": "q19", "question": "Is there a discount for paying my house tax early?", "answer": "5 percent if paid in full before 30 April", "evidence": ["attracts a rebate of 5 percent"]}
+{"id": "q20", "question": "Do elderly homeowners get a reduction on house tax?", "answer": "Yes, 25 percent for those 65 and over in their main home", "evidence": ["qualify for a 25 percent abatement"]}
+{"id": "q21", "question": "How many books can I take home at once?", "answer": "Up to eight", "evidence": ["borrow up to eight items concurrently"]}
+{"id": "q22", "question": "What's the late fee for returning a book late?", "answer": "5 rupees per item per day, capped at 200", "evidence": ["5 rupees per item per day"]}
+{"id": "q23", "question": "Can my 10 year old get a card by herself?", "answer": "No, under 12s need a parent or guardian to countersign", "evidence": ["countersignature of a parent or guardian"]}
+{"id": "q24", "question": "Is the internet free in the branches?", "answer": "Yes, Wi-Fi is complimentary for members", "evidence": ["Wireless network access in all branches is complimentary"]}
+{"id": "q25", "question": "I want to throw a big party in the park, how early must I apply?", "answer": "At least 21 days before, if over 100 people", "evidence": ["at least 21 days beforehand"]}
+{"id": "q26", "question": "When can't I grill food outdoors in public lawns?", "answer": "Between 1 March and 15 June", "evidence": ["between 1 March and 15 June"]}
+{"id": "q27", "question": "What time does the pool open?", "answer": "6 am", "evidence": ["Municipal swimming facilities open at 6 am"]}
+{"id": "q28", "question": "How long to get a copy of my baby's birth certificate?", "answer": "Seven working days (one day for 400 rupees)", "evidence": ["within seven working days on payment of 150 rupees"]}
+{"id": "q29", "question": "How far in advance do we need to tell the registry before our wedding?", "answer": "At least 30 days", "evidence": ["at least 30 days before the ceremony"]}
+{"id": "q30", "question": "During heavy rain, how many sand sacks can each home get for free?", "answer": "Ten per household", "evidence": ["limited to ten per household"]}
+{"id": "q31", "question": "When do people near the river get warned about rising water?", "answer": "When the Old Bridge gauge exceeds 4.2 metres", "evidence": ["river gauge at Old Bridge exceeds 4.2 metres"]}
+{"id": "q32", "question": "How long until the council replies when I complain?", "answer": "Acknowledged in 3 working days, answered within 20", "evidence": ["substantively answered within twenty working days"]}
+{"id": "q33", "question": "Who can I go to if I'm still unhappy with how they handled my complaint?", "answer": "The independent Municipal Ombudsman, within six months", "evidence": ["independent Municipal Ombudsman"]}
+{"id": "q34", "question": "Can I blast speakers at a house party after midnight?", "answer": "No, not between 10 pm and 6 am", "evidence": ["not permitted between 10 pm and 6 am"]}
+{"id": "q35", "question": "Am I allowed to burn leaves in my yard?", "answer": "No, never", "evidence": ["incineration of garden waste in the open is prohibited"]}
+{"id": "q36", "question": "Do older people ride the bus for free?", "answer": "Yes, aged 60+ outside peak hours", "evidence": ["concessionary pass granting free travel"]}
+{"id": "q37", "question": "Can I bring my bicycle on the boat?", "answer": "Yes, free, if there is deck space", "evidence": ["Cycles may be carried on municipal ferries"]}
+{"id": "q38", "question": "Where do I drop off old car batteries and paint thinner?", "answer": "Eastfield Reclamation Centre", "evidence": ["accepted only at the Eastfield Reclamation Centre"]}
+{"id": "q39", "question": "What do I need to show to license my dog?", "answer": "Proof of rabies vaccination from the last 12 months", "evidence": ["proof of rabies inoculation"]}
+{"id": "q40", "question": "What happens if I pay my house tax late?", "answer": "Interest of 1 percent per month", "evidence": ["accrue interest at 1 percent per month"]}
+{"id": "u1", "question": "How much does a cat licence cost?", "answer": null, "evidence": []}
+{"id": "u2", "question": "Who is the mayor of Riverbend?", "answer": null, "evidence": []}
+{"id": "u3", "question": "When does the library open on Sundays?", "answer": null, "evidence": []}
+{"id": "u4", "question": "Is there a fine for littering?", "answer": null, "evidence": []}
+{"id": "u5", "question": "How much is an adult bus ticket?", "answer": null, "evidence": []}
+{"id": "u6", "question": "How do I get approval for a house extension?", "answer": null, "evidence": []}
+{"id": "u7", "question": "What is the speed limit in residential streets?", "answer": null, "evidence": []}
+{"id": "u8", "question": "How much does a marriage certificate copy cost?", "answer": null, "evidence": []}

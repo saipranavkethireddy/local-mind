@@ -1,0 +1,57 @@
+{"id": "q1", "question": "Why do solids have bands instead of single energy levels?", "answer": "Overlapping outer-electron wavefunctions split each level into many closely spaced levels", "evidence": ["each discrete level splits into a huge number of closely spaced levels"]}
+{"id": "q2", "question": "What is the forbidden region between the valence and conduction band called?", "answer": "The band gap", "evidence": ["is called the band gap"]}
+{"id": "q3", "question": "How is a semiconductor different from an insulator?", "answer": "A smaller band gap (about 0.5 to 3.5 eV vs above about 4 eV)", "evidence": ["with a gap of roughly 0.5 to 3.5 eV"]}
+{"id": "q4", "question": "What is silicon's band gap?", "answer": "About 1.12 eV at room temperature", "evidence": ["band gap of about 1.12 eV at room temperature"]}
+{"id": "q5", "question": "What does it mean that silicon has an indirect gap?", "answer": "Conduction band minimum and valence band maximum are at different crystal momenta", "evidence": ["occur at different crystal momenta"]}
+{"id": "q6", "question": "Why can't pure silicon conduct at 0 K?", "answer": "Every valence electron is locked in a covalent bond", "evidence": ["every valence electron is locked into a covalent bond"]}
+{"id": "q7", "question": "What is a hole?", "answer": "The broken bond left behind, which behaves like a positive charge", "evidence": ["it behaves like a positive charge"]}
+{"id": "q8", "question": "How many free carriers does pure silicon have at room temperature?", "answer": "About 1.5 x 10^10 per cubic centimetre", "evidence": ["about 1.5 times 10 to the power 10 per cubic centimetre"]}
+{"id": "q9", "question": "Why are wide gap materials better for hot environments?", "answer": "A wider gap means far fewer intrinsic carriers at a given temperature", "evidence": ["suit high temperature electronics"]}
+{"id": "q10", "question": "What happens when you add phosphorus to silicon?", "answer": "It becomes n-type; the fifth electron is easily released", "evidence": ["the fifth is only weakly bound"]}
+{"id": "q11", "question": "How much energy does it take to free a donor's extra electron?", "answer": "About 0.045 eV", "evidence": ["only about 0.045 eV"]}
+{"id": "q12", "question": "Why does adding boron create holes?", "answer": "Boron has three valence electrons, leaving one bond incomplete", "evidence": ["one bond is left incomplete"]}
+{"id": "q13", "question": "Which carriers dominate in p-type material?", "answer": "Holes", "evidence": ["holes are the majority carriers in p-type material"]}
+{"id": "q14", "question": "Why does adding donors reduce the number of holes?", "answer": "The mass action law: n times p stays equal to n_i squared", "evidence": ["This is the mass action law"]}
+{"id": "q15", "question": "What is the Fermi level, in simple terms?", "answer": "The energy where the occupation probability is one half", "evidence": ["the energy at which this probability is exactly one half"]}
+{"id": "q16", "question": "Where does the Fermi level sit in undoped material?", "answer": "Close to the middle of the band gap", "evidence": ["very close to the middle of the band gap"]}
+{"id": "q17", "question": "What happens to the Fermi level when two materials are joined?", "answer": "Charge flows until the Fermi levels line up", "evidence": ["charge flows between them until their Fermi levels line up"]}
+{"id": "q18", "question": "What is a degenerate semiconductor?", "answer": "One doped so heavily the Fermi level enters a band", "evidence": ["the material is called degenerate"]}
+{"id": "q19", "question": "What's the difference between drift and diffusion?", "answer": "Drift is field-driven motion; diffusion is motion down a concentration gradient", "evidence": ["Drift is motion caused by an electric field"]}
+{"id": "q20", "question": "Why are n-channel transistors faster than p-channel ones?", "answer": "Electron mobility (~1,400) is much higher than hole mobility (~450)", "evidence": ["which is one reason n-channel transistors are faster"]}
+{"id": "q21", "question": "Why does mobility drop when silicon gets hotter?", "answer": "Lattice vibrations scatter carriers more strongly", "evidence": ["lattice vibrations scatter carriers more strongly"]}
+{"id": "q22", "question": "How are mobility and the diffusion coefficient related?", "answer": "Einstein relation: D/mu = kT/q", "evidence": ["The Einstein relation states"]}
+{"id": "q23", "question": "What is the thermal voltage at room temperature?", "answer": "About 25.9 mV at 300 K", "evidence": ["about 25.9 millivolts at 300 K"]}
+{"id": "q24", "question": "How far does an extra minority carrier travel before it disappears?", "answer": "The diffusion length, sqrt(D x lifetime)", "evidence": ["square root of the diffusion coefficient times the lifetime"]}
+{"id": "q25", "question": "Why is silicon bad at emitting light?", "answer": "Indirect gap: radiative recombination needs a phonon, so it is very unlikely", "evidence": ["makes direct radiative recombination very unlikely"]}
+{"id": "q26", "question": "Why is gold added to some diodes?", "answer": "It shortens carrier lifetime, giving fast switching", "evidence": ["used to make fast switching diodes"]}
+{"id": "q27", "question": "What forms the region with no free carriers at a p-n junction?", "answer": "Diffusion and recombination near the boundary leave fixed ions", "evidence": ["This is the depletion region"]}
+{"id": "q28", "question": "Why does diffusion across the junction stop?", "answer": "The field from fixed charges creates a drift current that cancels it", "evidence": ["exactly cancels the diffusion current"]}
+{"id": "q29", "question": "Can I measure the built-in potential with a multimeter?", "answer": "No, contact potentials at the terminals cancel it", "evidence": ["It cannot be measured with a voltmeter"]}
+{"id": "q30", "question": "In an unevenly doped junction, which side does the depletion region spread into?", "answer": "The lightly doped side", "evidence": ["extends further into the more lightly doped side"]}
+{"id": "q31", "question": "Why is reverse current almost independent of reverse voltage?", "answer": "It is carried by minority carriers swept across the field, limited by their supply", "evidence": ["hardly at all on the reverse voltage"]}
+{"id": "q32", "question": "Why does a germanium diode turn on at a lower voltage than silicon?", "answer": "Smaller band gap; about 0.3 V vs 0.6 to 0.7 V", "evidence": ["turns on at around 0.3 V"]}
+{"id": "q33", "question": "How do varactor diodes work?", "answer": "Depletion width changes with reverse voltage, so capacitance is voltage controlled", "evidence": ["voltage controlled capacitor"]}
+{"id": "q34", "question": "What causes avalanche breakdown?", "answer": "Carriers gain enough energy to knock out new electrons, a chain reaction", "evidence": ["producing a chain reaction called avalanche multiplication"]}
+{"id": "q35", "question": "How is Zener breakdown different from avalanche?", "answer": "Zener is tunnelling through a very thin barrier in heavily doped junctions", "evidence": ["Electrons can then tunnel straight through the barrier"]}
+{"id": "q36", "question": "Why are 5-6 V Zener diodes used as voltage references?", "answer": "Both effects cancel, giving almost zero temperature coefficient", "evidence": ["almost zero temperature coefficient"]}
+{"id": "q37", "question": "What wavelengths can silicon absorb?", "answer": "Shorter than about 1,100 nm", "evidence": ["shorter than about 1,100 nanometres"]}
+{"id": "q38", "question": "What is the maximum efficiency of a single junction solar cell?", "answer": "About 33 percent, the Shockley-Queisser limit", "evidence": ["Shockley-Queisser limit"]}
+{"id": "q39", "question": "Why are LEDs made from gallium compounds instead of silicon?", "answer": "Efficient LEDs need a direct gap material", "evidence": ["Efficient LEDs need a direct gap material"]}
+{"id": "q40", "question": "What happens at the surface when the gate voltage is large and positive on a p-type MOS?", "answer": "Inversion: electrons make the surface n-type", "evidence": ["which is called inversion"]}
+{"id": "q41", "question": "Why do modern chips use hafnium oxide?", "answer": "High-k dielectric gives same capacitance with a thicker layer, reducing tunnelling leakage", "evidence": ["Modern processes therefore use high-k dielectrics"]}
+{"id": "q42", "question": "When does a MOSFET turn on?", "answer": "When gate voltage exceeds the threshold voltage", "evidence": ["switches on when the gate voltage exceeds the threshold"]}
+{"id": "q43", "question": "Why are transistors built on the (100) surface?", "answer": "It has fewer interface traps at the oxide boundary than (111)", "evidence": ["fewer interface traps"]}
+{"id": "q44", "question": "What does effective mass actually capture?", "answer": "The effect of the lattice's periodic potential, so the carrier behaves like a free particle", "evidence": ["we absorb its effect into an effective mass"]}
+{"id": "q45", "question": "Why do carriers stop contributing at very low temperatures in doped silicon?", "answer": "Freeze-out: not enough energy to ionise the donors", "evidence": ["This regime is called freeze-out"]}
+{"id": "q46", "question": "Why does conductivity of doped silicon drop slightly as it warms up at room temperature?", "answer": "Carrier count is fixed but mobility falls", "evidence": ["it actually falls slightly with rising temperature"]}
+{"id": "q47", "question": "How do we describe electrons and holes when the device isn't in equilibrium?", "answer": "With separate quasi-Fermi levels", "evidence": ["separate quasi-Fermi levels for electrons and holes"]}
+{"id": "q48", "question": "Why are Schottky diodes faster than normal diodes?", "answer": "They conduct by majority carriers, so little stored minority charge", "evidence": ["very little stored minority charge"]}
+{"id": "q49", "question": "How do you make a good low-resistance metal contact to silicon?", "answer": "Dope heavily under the metal so carriers tunnel through a thin barrier", "evidence": ["doping the semiconductor very heavily under the metal"]}
+{"id": "u1", "question": "What is the band gap of silicon carbide?", "answer": null, "evidence": []}
+{"id": "u2", "question": "How does a bipolar junction transistor amplify current?", "answer": null, "evidence": []}
+{"id": "u3", "question": "What is the electron mobility in gallium arsenide?", "answer": null, "evidence": []}
+{"id": "u4", "question": "Who invented the transistor?", "answer": null, "evidence": []}
+{"id": "u5", "question": "How are silicon wafers manufactured?", "answer": null, "evidence": []}
+{"id": "u6", "question": "What is the Hall effect?", "answer": null, "evidence": []}
+{"id": "u7", "question": "How does a tunnel diode show negative resistance?", "answer": null, "evidence": []}
+{"id": "u8", "question": "What is the efficiency of a multi-junction solar cell?", "answer": null, "evidence": []}

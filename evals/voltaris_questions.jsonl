@@ -1,0 +1,52 @@
+{"id": "q1", "question": "When was the company founded and where?", "answer": "2019 in Pune", "evidence": ["founded in 2019 in Pune"]}
+{"id": "q2", "question": "How many people work at Voltaris?", "answer": "140", "evidence": ["employs 140 people"]}
+{"id": "q3", "question": "Where are the battery packs put together?", "answer": "At a contract facility in Chakan", "evidence": ["contract facility in Chakan"]}
+{"id": "q4", "question": "When did Voltaris raise its Series B?", "answer": "March 2024", "evidence": ["Series B funding round in March 2024"]}
+{"id": "q5", "question": "If the handbook conflicts with a customer's contract, which one wins?", "answer": "The customer contract", "evidence": ["the customer contract takes precedence"]}
+{"id": "q6", "question": "Why does Voltaris use LFP cells instead of NMC?", "answer": "They tolerate heat better and are less prone to thermal runaway", "evidence": ["tolerate heat better"]}
+{"id": "q7", "question": "How much energy can the home battery store?", "answer": "10 kWh usable", "evidence": ["stores 10 kWh of usable energy"]}
+{"id": "q8", "question": "How heavy is the VX-200?", "answer": "118 kg", "evidence": ["weighs 118 kg"]}
+{"id": "q9", "question": "What is the maximum capacity if I connect several home batteries together?", "answer": "30 kWh (three VX-200 units)", "evidence": ["combined 30 kWh"]}
+{"id": "q10", "question": "What kind of electrical connection does the commercial unit need?", "answer": "A three phase connection", "evidence": ["requires a three phase connection"]}
+{"id": "q11", "question": "How long is the battery warranty?", "answer": "8 years or 4,000 full cycles, whichever comes first", "evidence": ["8 years or 4,000 full charge cycles"]}
+{"id": "q12", "question": "How much capacity is guaranteed at the end of the warranty?", "answer": "At least 70 percent", "evidence": ["at least 70 percent of its original capacity"]}
+{"id": "q13", "question": "What voids the warranty?", "answer": "The unit being opened by anyone other than a certified Voltaris technician", "evidence": ["opened by anyone other than a certified Voltaris technician"]}
+{"id": "q14", "question": "How long does a site survey usually take?", "answer": "About 45 minutes", "evidence": ["about 45 minutes"]}
+{"id": "q15", "question": "What temperature range can the battery operate in?", "answer": "0 to 45 degrees Celsius", "evidence": ["0 to 45 degrees Celsius"]}
+{"id": "q16", "question": "How much space should be left above the battery?", "answer": "50 cm", "evidence": ["50 cm above it"]}
+{"id": "q17", "question": "Can I put the battery in a bedroom?", "answer": "No, never in a room used for sleeping", "evidence": ["any room used for sleeping"]}
+{"id": "q18", "question": "What torque should VX-500 terminal bolts be tightened to?", "answer": "25 Nm", "evidence": ["must be tightened to 25 Nm"]}
+{"id": "q19", "question": "When is an installation considered finished?", "answer": "When the commissioning test passes and the customer signs the handover form", "evidence": ["customer has signed the handover form"]}
+{"id": "q20", "question": "What does E317 mean?", "answer": "Communication timeout with inverter", "evidence": ["Communication timeout with inverter"]}
+{"id": "q21", "question": "The display shows a ground fault. What should the technician do?", "answer": "Isolate the system immediately and inspect DC cabling", "evidence": ["inspect DC cabling for damaged insulation"]}
+{"id": "q22", "question": "What should I do if the battery reports E422?", "answer": "Evacuate, keep 15 m away, call the fire service; do not open the unit", "evidence": ["Thermal runaway pre-warning"]}
+{"id": "q23", "question": "Does the battery stop working when it loses internet?", "answer": "No, it keeps working offline", "evidence": ["the battery keeps working offline"]}
+{"id": "q24", "question": "What gloves are required on site?", "answer": "Insulated gloves rated for 1,000 V", "evidence": ["insulated gloves rated for 1,000 V"]}
+{"id": "q25", "question": "How long should I wait after isolating before starting work?", "answer": "Five minutes", "evidence": ["Wait five minutes after isolation"]}
+{"id": "q26", "question": "How many technicians are needed for a commercial battery job?", "answer": "Two (two person rule above 400 V DC)", "evidence": ["every VX-500 job needs two technicians"]}
+{"id": "q27", "question": "Within what time must safety incidents be reported?", "answer": "24 hours", "evidence": ["reported to the safety officer within 24 hours"]}
+{"id": "q28", "question": "How fast does Voltaris respond when a customer has no backup power during an outage?", "answer": "Within 2 hours (P1)", "evidence": ["Voltaris responds within 2 hours"]}
+{"id": "q29", "question": "What is the response time for a P3 ticket?", "answer": "3 business days", "evidence": ["within 3 business days"]}
+{"id": "q30", "question": "What hours is the support line open?", "answer": "8 am to 10 pm every day, including public holidays", "evidence": ["8 am to 10 pm every day"]}
+{"id": "q31", "question": "What is the hotel limit per night in a metro city?", "answer": "6,000 rupees", "evidence": ["6,000 rupees per night in metro cities"]}
+{"id": "q32", "question": "How many days do I have to file an expense claim?", "answer": "15 days after the trip ends", "evidence": ["within 15 days of the trip ending"]}
+{"id": "q33", "question": "Who must approve a 70,000 rupee expense claim?", "answer": "The manager and the chief financial officer", "evidence": ["also need approval from the chief financial officer"]}
+{"id": "q34", "question": "How much is reimbursed per km for a bike or scooter?", "answer": "5 rupees per kilometre", "evidence": ["5 rupees per kilometre for two wheelers"]}
+{"id": "q35", "question": "How many vacation days do employees get each year?", "answer": "21 days of paid annual leave", "evidence": ["21 days of paid annual leave"]}
+{"id": "q36", "question": "How many unused leave days roll over?", "answer": "Up to 10", "evidence": ["Up to 10 unused days can be carried forward"]}
+{"id": "q37", "question": "Which day can office staff work remotely?", "answer": "Wednesdays", "evidence": ["work from home on Wednesdays"]}
+{"id": "q38", "question": "How long is maternity leave for the primary caregiver?", "answer": "26 weeks", "evidence": ["26 weeks for the primary caregiver"]}
+{"id": "q39", "question": "How long is raw telemetry kept?", "answer": "90 days", "evidence": ["Raw telemetry is kept for 90 days"]}
+{"id": "q40", "question": "Who should a suspected data breach be reported to, and how quickly?", "answer": "The data protection officer, within 6 hours", "evidence": ["within 6 hours of discovery"]}
+{"id": "q41", "question": "What does SoC mean?", "answer": "State of charge: how full the battery is, as a percentage", "evidence": ["How full the battery is, shown as a percentage"]}
+{"id": "q42", "question": "Which app do technicians use for commissioning?", "answer": "FieldPro", "evidence": ["app technicians use for surveys, commissioning and job notes"]}
+{"id": "q43", "question": "In past tickets, what caused ground faults?", "answer": "Rodents chewing DC cable in the ceiling void", "evidence": ["rodents chewed a section of DC cable"]}
+{"id": "q44", "question": "How was a humming noise from a battery system fixed?", "answer": "By tightening a loose inverter mounting bracket", "evidence": ["tightened a loose inverter mounting bracket"]}
+{"id": "u1", "question": "What is Voltaris's annual revenue?", "answer": null, "evidence": []}
+{"id": "u2", "question": "How much does the VX-500 cost?", "answer": null, "evidence": []}
+{"id": "u3", "question": "Does Voltaris sell batteries in the United States?", "answer": null, "evidence": []}
+{"id": "u4", "question": "What does fault code E512 mean?", "answer": null, "evidence": []}
+{"id": "u5", "question": "Who is the chief financial officer?", "answer": null, "evidence": []}
+{"id": "u6", "question": "What is the international travel daily allowance?", "answer": null, "evidence": []}
+{"id": "u7", "question": "Does the VX-200 support a three phase inverter?", "answer": null, "evidence": []}
+{"id": "u8", "question": "How many days of paternity leave do contractors get?", "answer": null, "evidence": []}
