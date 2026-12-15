@@ -1,12 +1,26 @@
 import json
+import logging
 import os
 from typing import AsyncIterator
 import httpx
 from fastapi import HTTPException
 
+log = logging.getLogger("localmind")
+
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434")
 DEFAULT_MODEL = os.getenv("LOCALMIND_MODEL", "llama3")
-NUM_CTX = int(os.getenv("LOCALMIND_NUM_CTX", "4096"))
+# Llama 3 supports 8,192 tokens. If the prompt is longer, Ollama silently drops the start of it,
+# which can remove the system prompt, so the documents we send are budgeted below this limit.
+NUM_CTX = int(os.getenv("LOCALMIND_NUM_CTX", "8192"))
+ANSWER_RESERVE = 1024   # tokens kept free for the model's answer
+PROMPT_OVERHEAD = 400   # system prompt, tags, question (generous)
+CONTEXT_BUDGET = NUM_CTX - ANSWER_RESERVE - PROMPT_OVERHEAD
+
+
+def estimate_tokens(text: str) -> int:
+    """Conservative token estimate without loading a tokenizer. English prose is ~4 chars per
+    token; numbers, tables and non-Latin scripts use more tokens, so 3 chars per token is used."""
+    return len(text) // 3 + 1
 
 SYSTEM_PROMPT = (
     "You are LocalMind, a private document assistant running fully on this machine. "
@@ -54,6 +68,7 @@ class LocalLLMEngine:
             raise HTTPException(504, "The local model took too long to respond.")
         except httpx.HTTPStatusError as e:
             raise HTTPException(502, f"Ollama returned {e.response.status_code}. Is the model pulled?")
+        _warn_if_near_limit(data)
         return {"text": data["message"]["content"], "stats": _stats(data)}
     
     @staticmethod
@@ -72,13 +87,25 @@ class LocalLLMEngine:
                         if not line:
                             continue
                         obj = json.loads(line)
+                        if "error" in obj:   # Ollama can report errors mid-stream
+                            yield f"\n[Error from the local model: {obj['error']}]"
+                            return
                         piece = obj.get("message", {}).get("content", "")
                         if piece:
                             yield piece
+                        if obj.get("done"):
+                            _warn_if_near_limit(obj)
         except httpx.ConnectError:
             yield "[Error: Ollama is not running on this machine.]"
         except httpx.TimeoutException:
             yield "\n[Error: the local model took too long to respond.]"
+
+
+def _warn_if_near_limit(d: dict) -> None:
+    """Safety net: the budget should prevent this, but log it if a prompt reaches the limit."""
+    used = d.get("prompt_eval_count") or 0
+    if used >= NUM_CTX - 64:
+        log.warning("Prompt used %d of %d context tokens; it may have been truncated.", used, NUM_CTX)
 
 
 def _stats(d: dict) -> dict:

@@ -5,3 +5,6 @@ services:
       - "127.0.0.1:8000:8000"
     environment:
       - OLLAMA_URL=http://host.docker.internal:11434
+    # Docker Desktop (Mac/Windows) defines host.docker.internal; on Linux this line adds it.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

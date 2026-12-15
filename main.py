@@ -15,7 +15,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
 from services.parser import DocumentParser
-from services.llm import LocalLLMEngine
+from services.llm import LocalLLMEngine, CONTEXT_BUDGET, estimate_tokens
 from services.redaction import PIIRedactor
 from services.hybrid import HybridRetriever
 from services.retriever import build_context
@@ -34,14 +34,20 @@ NOTE_PART = (
 )
 
 async def _retrieve(query: str):
-    """Whole documents when the workspace is small, otherwise hybrid search. Returns (context, sources)."""
+    """Whole documents when the workspace is small, otherwise hybrid search. Returns (context, sources).
+    Everything sent is kept within CONTEXT_BUDGET tokens, so Ollama never silently truncates it."""
     total = RETRIEVER.total_words()
     if 0 < total <= FULLDOC_WORDS:
         context, sources = RETRIEVER.full_context()
-        return f"{NOTE_FULL}\n\n{context}", sources
+        if estimate_tokens(context) <= CONTEXT_BUDGET:   # word count alone misjudges tables/numbers
+            return f"{NOTE_FULL}\n\n{context}", sources
 
     chunks = await RETRIEVER.search_hybrid(query, k=TOP_K)
-    sources = [{"file": c.doc, "part": c.index + 1, "snippet": c.text[:200]} for c in chunks]
+    # Drop the lowest-ranked chunks if the rest would not fit (rare: very dense tables).
+    while len(chunks) > 1 and estimate_tokens(build_context(chunks)) > CONTEXT_BUDGET:
+        chunks = chunks[:-1]
+    sources = [{"file": c.doc, "part": c.index + 1, "location": c.location, "snippet": c.text[:200]}
+               for c in chunks]
     return f"{NOTE_PART}\n\n{build_context(chunks)}", sources
 
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".xlsx", ".txt", ".md"}  # keep in sync with DocumentParser
@@ -97,7 +103,8 @@ async def ingest_document(file: UploadFile = File(...)):
         except Exception:
             raise HTTPException(400, "Could not read this file. Is it a valid, non-encrypted document?")
 
-    redacted_text, count = PIIRedactor.redact_text(parsed_text)
+    # Regex over a large document is CPU-bound: run it off the event loop.
+    redacted_text, count = await run_in_threadpool(PIIRedactor.redact_text, parsed_text)
     n_chunks, embedded = await RETRIEVER.add_document_async(display_name, redacted_text)
     return {
         "status": "success",

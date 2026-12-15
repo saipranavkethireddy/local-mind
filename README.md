@@ -3,8 +3,6 @@
 > **A privacy-first document Q&A workbench that runs entirely on your own machine.**
 > Your files are parsed, redacted, indexed and answered locally with Ollama. After the
 > one-time model download, nothing leaves the computer.
->
-> Built for the **Lenovo AI Challenge**.
 
 ---
 
@@ -39,7 +37,7 @@ interface is a single HTML file with no CDN, fonts or framework downloads.
 - **Redacts** sensitive identifiers _before_ anything is indexed or sent to the model.
 - **Finds the right passages** with hybrid search (keyword + meaning).
 - **Streams answers** word by word from a local Llama 3 model.
-- **Shows its sources** for every answer: file name, part number and a snippet.
+- **Shows its sources** for every answer: file name, page (or sheet) and a snippet.
 - **Refuses to guess**: if the answer is not in the documents, the model is instructed to say so.
 
 ---
@@ -57,7 +55,8 @@ interface is a single HTML file with no CDN, fonts or framework downloads.
                 |
                 v
         [ Index, in memory ]
-          - ~300-word chunks, 50-word overlap
+          - ~300-word chunks built from whole lines,
+            50-word overlap, page number kept per chunk
           - BM25 keyword index
           - nomic-embed-text vectors (via Ollama)
                 |
@@ -84,6 +83,14 @@ interface is a single HTML file with no CDN, fonts or framework downloads.
   because the model only sees a few excerpts. When everything uploaded is small enough, the
   full text is sent instead. Each prompt starts with a note telling the model whether it sees the
   whole document or only excerpts, and it is told not to guess counts in the second case.
+- **Token budget, not word count.** If a prompt is longer than the context window, Ollama
+  silently drops its beginning, which can remove the system prompt. Numbers and tables use far
+  more tokens per word than prose, so everything sent is budgeted in estimated tokens: a small
+  but dense workspace falls back to retrieval, and the lowest-ranked chunks are dropped if needed.
+- **Line-aware chunking.** Chunks are packed from whole lines, so table rows and paragraphs are
+  never cut in half, and each chunk keeps the page or sheet it came from for citations.
+- **Any script.** The keyword index tokenizes letters in any script, including Devanagari and
+  Telugu, and keeps terms like C++ intact.
 - **Redact first.** Redaction happens right after parsing, so identifiers never reach the
   index, the embedding model or the LLM.
 - **Documents are untrusted input.** The system prompt tells the model to ignore any
@@ -153,7 +160,7 @@ All optional, set as environment variables.
 | `LOCALMIND_MODELS`        | `llama3`                 | Comma-separated list of chat models the API accepts     |
 | `LOCALMIND_MODEL`         | `llama3`                 | Default chat model                                      |
 | `LOCALMIND_EMBED_MODEL`   | `nomic-embed-text`       | Embedding model                                         |
-| `LOCALMIND_NUM_CTX`       | `4096`                   | Context window passed to Ollama                         |
+| `LOCALMIND_NUM_CTX`       | `8192`                   | Context window passed to Ollama                         |
 | `LOCALMIND_TOP_K`         | `4`                      | Chunks sent to the model in retrieval mode              |
 | `LOCALMIND_FULLDOC_WORDS` | `1800`                   | Largest workspace sent whole; `0` always uses retrieval |
 
@@ -239,5 +246,3 @@ Document assistants usually ask you to upload resumes, financial records, transc
 reports to someone else's servers. That brings privacy and compliance risks, a dependency on cloud
 services, and recurring API costs. LocalMind shows that useful document Q&A can run on an ordinary
 laptop, with your files staying under your control.
-
-**Your documents. Your hardware. Your data.**

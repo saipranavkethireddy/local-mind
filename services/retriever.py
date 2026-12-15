@@ -3,7 +3,13 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
-_WORD = re.compile(r"[a-z0-9]+")
+# Letters and digits in any script. Plain \w splits Indic words at vowel signs, so the
+# combining-mark ranges are added (Latin accents, Devanagari through Sinhala).
+# A trailing ++ or # keeps tokens like c++ and c# intact.
+_WORD = re.compile(r"[\ẁ-ͯऀ-෿]+(?:\+\+|#)?")
+# Page and sheet markers inserted by DocumentParser.
+_PAGE = re.compile(r"^--- \[Page (\d+)\] ---$")
+_SHEET = re.compile(r"^--- \[Sheet: (.+)\] ---$")
 _STOP = {
     "the", "a", "an", "and", "or", "of", "to", "in", "on", "for", "is", "are", 
     "were", "be", "it", "this", "that", "with", "as", "at", "by", "from", "what", 
@@ -18,6 +24,51 @@ class Chunk:
     doc: str
     index: int
     text: str
+    location: str | None = None   # e.g. "page 3" or "sheet Budget", where the chunk starts
+
+
+def split_into_chunks(text: str, chunk_size: int = 300, overlap: int = 50) -> list[tuple[str, str | None]]:
+    """Line-aware chunking. Whole lines are packed into chunks of about `chunk_size` words, so
+    table rows and paragraphs stay intact; the last ~`overlap` words of lines are repeated at the
+    start of the next chunk. Returns (text, location) pairs. Page/sheet markers become locations."""
+    units: list[tuple[str, str | None]] = []   # (line, location)
+    location = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        if m := _PAGE.match(line):
+            location = f"page {m.group(1)}"
+            continue
+        if m := _SHEET.match(line):
+            location = f"sheet {m.group(1)}"
+            continue
+        words = line.split()
+        # A single very long line (e.g. a TXT paragraph) is split into chunk-sized pieces.
+        for i in range(0, len(words), chunk_size):
+            units.append((" ".join(words[i:i + chunk_size]), location))
+
+    chunks: list[tuple[str, str | None]] = []
+    cur: list[tuple[str, str | None]] = []
+    cur_words = 0
+    for unit in units:
+        n = len(unit[0].split())
+        if cur and cur_words + n > chunk_size:
+            chunks.append(("\n".join(u[0] for u in cur), cur[0][1]))
+            # carry trailing lines (up to `overlap` words) into the next chunk
+            carry, carried = [], 0
+            for u in reversed(cur):
+                w = len(u[0].split())
+                if carried + w > overlap:
+                    break
+                carry.insert(0, u)
+                carried += w
+            cur, cur_words = carry, carried
+        cur.append(unit)
+        cur_words += n
+    if cur:
+        chunks.append(("\n".join(u[0] for u in cur), cur[0][1]))
+    return chunks
 
 class Retriever:
     def __init__(self, k1: float = 1.5, b: float = 0.75):
@@ -40,15 +91,9 @@ class Retriever:
         """Synchronously chunks a document and updates BM25 statistics. Returns number of chunks."""
         self.chunks = [c for c in self.chunks if c.doc != name]
         self.docs[name] = text
-        words = text.split()
-        new_chunks = []
-        
-        for i in range(0, len(words), chunk_size - overlap):
-            chunk_text = " ".join(words[i:i + chunk_size])
-            if chunk_text.strip():
-                # index is the position inside this document (0, 1, 2, ...)
-                chunk = Chunk(doc=name, index=len(new_chunks), text=chunk_text)
-                new_chunks.append(chunk)
+        # index is the position inside this document (0, 1, 2, ...)
+        new_chunks = [Chunk(doc=name, index=i, text=t, location=loc)
+                      for i, (t, loc) in enumerate(split_into_chunks(text, chunk_size, overlap))]
 
         self.chunks.extend(new_chunks)
         self._recompute_bm25_stats()
@@ -120,8 +165,12 @@ class Retriever:
         results = [self.chunks[idx] for idx, score in ranked[:k]]
         
         if not results and fallback and self.chunks:
-            return self.chunks[:k]
-            
+            # No keyword match (e.g. "summarize this"): spread the k chunks evenly across
+            # the workspace instead of returning only the opening chunks.
+            n = len(self.chunks)
+            picks = sorted({round(i * (n - 1) / max(k - 1, 1)) for i in range(min(k, n))})
+            return [self.chunks[i] for i in picks]
+
         return results
 
 def build_context(chunks: list[Chunk]) -> str:
@@ -131,6 +180,7 @@ def build_context(chunks: list[Chunk]) -> str:
     
     formatted_parts = []
     for chunk in chunks:
-        formatted_parts.append(f"=== File: {chunk.doc} (Part {chunk.index + 1}) ===\n{chunk.text}")
+        where = f"Part {chunk.index + 1}" + (f", {chunk.location}" if chunk.location else "")
+        formatted_parts.append(f"=== File: {chunk.doc} ({where}) ===\n{chunk.text}")
     
     return "\n\n".join(formatted_parts)
